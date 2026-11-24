@@ -1,0 +1,41 @@
+Arboles Balanceados
+
+1. Una rotacion y el recorrido inorder. Se tiene el siguiente BST y se ejecuta T.raiz <- Rotar-Derecha(T.raiz). El arbol tiene como raiz al 20, con hijo izquierdo 10 (que tiene como hijos a 5 y 15) e hijo derecho 30; en la notacion clave(izquierdo, derecho) es 20(10(5, 15), 30).
+
+Dibuja el arbol resultante y escribe el recorrido inorder antes y despues. Por que una rotacion nunca puede romper la propiedad de BST?
+
+Calcula la altura de todos los nodos antes y despues de la rotacion. Que nodos cambian de altura y como cambia el factor de balance de cada uno de ellos?
+
+Cuantos punteros se reasignan en una rotacion y cuanto cuesta? Explica por que entonces las rotaciones sirven para rebalancear un arbol: que conservan y que modifican?
+
+2. Es un Red-Black valido? Cada arbol se escribe en la notacion clavecolor(izquierdo, derecho), con N = negro y R = rojo; un guion - es un hijo NIL y un nodo sin parentesis no tiene hijos distintos de NIL (las hojas NIL, todas negras, no se escriben):
+
+Arbol I: 20N(10R(5N, 15N), 30N(25R, 35R))
+Arbol II: 20N(10N(5N, 15N), 30R(25N, 35N(-, 40R)))
+Arbol III: 20N(10N(5R(3R, -), 15R), 30N)
+
+Decide si cada arbol es un Red-Black valido. Si no lo es, di que regla viola y justificalo senalando el nodo, o los dos caminos, que lo muestran.
+
+Puede un nodo rojo tener exactamente un hijo que no sea NIL? Explica por que si o por que no usando la regla (4).
+
+3. Cuantas formas tiene un AVL? Llamamos forma al dibujo de un arbol sin las claves: dos AVL tienen la misma forma si se pueden dibujar igual (por ejemplo, para n = 2 hay exactamente 2 formas: el hijo esta a la izquierda o a la derecha).
+
+Dibuja todas las formas posibles de un AVL con 4 nodos y explica por que no hay ninguna mas (piensa en los tamanos posibles de los subarboles izquierdo y derecho de la raiz).
+
+Cuantas formas distintas puede tener un AVL con 5 nodos? Razona por los tamanos de los dos subarboles; no hace falta dibujarlas todas.
+
+Con 6 nodos hay menos formas que con 5, aunque haya mas nodos. Cuantas hay y por que baja el numero?
+
+
+
+"an AVL tree is a BST plus one single additional invariant, applied to every node:
+The balance condition
+
+    For every node: |height(left subtree) − height(right subtree)| ≤ 1
+
+where height is the number of nodes between the current node. and the furthest away leaf that is a child of the current node" from arbol.txt
+
+
+un arbol avl tiene las condiciones bst mas las condiciones avl
+
+

@@ -1,0 +1,8 @@
+User: https://github.com/GunpowderGuy/AED
+
+i am pretty sure i have already solved exercises like this
+
+check there to see in which file i wrote my defintion of AVL
+
+
+
