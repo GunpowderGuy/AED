@@ -39,3 +39,36 @@ where height is the number of nodes between the current node. and the furthest a
 un arbol avl tiene las condiciones bst mas las condiciones avl
 
 
+
+El número de formas de un BST con n nodos se calcula con la recurrencia de los números de Catalán.                                                          
+                                                                                                                                                               
+   Sea T(n) esa cantidad. El caso base es:                                                                                                                     
+                                                                                                                                                               
+   T(0) = 1                                                                                                                                                    
+                                                                                                                                                               
+   representando el árbol vacío.                                                                                                                               
+                                                                                                                                                               
+   Para n > 0, reservamos un nodo para la raíz. Si el subárbol izquierdo tiene i nodos, el derecho debe tener n-1-i. Por tanto:                                
+                                                                                                                                                               
+          n-1                                                                                                                                                  
+   [T(n) = ∑  T(i) T(n-1-i)]                                                                                                                                   
+          i=0                                                                                                                                                  
+                                                                                                                                                               
+   Se multiplican porque cada forma izquierda puede combinarse con cada forma derecha.                                                                         
+                                                                                                                                                               
+   También existe la fórmula cerrada:                                                                                                                          
+                                                                                                                                                               
+                 1                                                                                                                                             
+   [T(n) = Cₙ = ─── (2n choose n)]                                                                                                                             
+                n+1                                                                                                                                            
+                                                                                                                                                               
+   Los primeros valores son:                                                                                                                                   
+                                                                                                                                                               
+   ```text                                                                                                                                                     
+     n:     0  1  2  3   4   5   6                                                                                                                             
+     T(n):  1  1  2  5  14  42  132                                                                                                                            
+   ```                                                                                                                                                         
+                                                                                                                                                               
+   Por ejemplo:                                                                                                                                                
+                                                                                                                                                               
+   T(3) = T(0)T(2)+T(1)T(1)+T(2)T(0) = 2+1+2 = 5.     
