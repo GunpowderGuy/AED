@@ -210,4 +210,71 @@ RESPUESTA : la altura erronea del arbol es 3. pero la real es 1. El error se ori
                                                                                                                                                                
    Con eso tienes cubierto tanto el resultado concreto como la causa general.                                                                                  
  
-  Worked for 10s · done 2:19 PM                                                        
+  Worked for 10s · done 2:19 PM      
+  
+  
+  
+  b)
+
+"Aunque las alturas guardadas queden mal, el árbol sigue siendo un BST válido: ¿por qué?"
+
+por que se corrompio el codigo que asigna las alturas correctas. las alturas no afectan las propiedades basicas de los BST
+
+
+Aun
+ası́ el algoritmo ya no garantiza altura O(lg n): explica con tus palabras cómo un error en una
+altura guardada puede dejar un nodo desbalanceado sin que Rebalancear lo note
+
+Por que lo que hace rebalancear de AVL es rotaciones para arreglar mismatch en altura cuando se violan las propiedades del AVL ( entre hijos diferencia de altura es 0 o 1 )
+si la altura esta mal. rebalancear no puede razonar, ya que razona sobre altura
+
+
+
+c)
+
+"
+¿Habrı́a detectado el error una prueba que inserta 1, 2, . . . , n en orden creciente? ¿Y una que las
+inserta en orden decreciente? Describe una verificación general, que se pueda ejecutar después
+de cada inserción en una prueba aleatoria, que descubra el error sin conocer el código.
+"
+
+1
+  \
+    2
+      \
+        3
+          \
+      .   .....
+
+En un BST vanilla . Este seria el arbol
+
+
+En un AVL , despues de cada insercion, se llama rebalancear . Que llama rotar derecha o izquierda. el primero es el que esta mal
+
+
+RPTA
+
+
+tldr: el codigo de rotar derecha esta corrompido. pero como las inserciones estan desbalanceadas de manera que se necesita rotar a izquierda ( solo mira el bst vanilla es toda a la derecha ). nunca se ejecuta rotar derecha   
+
+
+si el orden fuera decreciente seria desbalanceado a la izquierda. entonces balancear derecha seria usado. y su bug seria notado
+
+
+
+La manera de reconocer este error. es recalcular la altura desde 0. osea para cada nodo cuentas cuantos hay hasta los leaf. no solo recalculas la altura desde la altura de los hijos
+
+
+ ● Exacto, esa es la idea. Solo afino dos detalles para que la implementación no te traicione:                                                                                                                                                                                            
+                                                                                                                                                                                                                                                                                          
+   1. "Contar hasta los leaves" = camino más largo. La altura de un nodo es el número de niveles del camino más largo que baja de él hasta un leaf. Si cuentas hasta un leaf cualquiera puedes agarrar el corto y darte una altura menor que la real.                                     
+                                                                                                                                                                                                                                                                                          
+   2. La versión recursiva es ese conteo, solo que eficiente. Ojo con la distinción clave: no es "desde las alturas de los hijos" vs "desde cero" — es desde las alturas guardadas de los hijos vs desde las recomputadas:                                                                
+                                                                                                                                                                                                                                                                                          
+   • Actualizar (el del AVL): lee el campo altura de los hijos → si está corrupto, hereda el error.                                                                                                                                                                                       
+   • recalcular: el valor de los hijos que usa salió de la misma recursión, que en el fondo terminó contando desde los leaves (caso base: nulo = −1). Nunca toca el campo guardado.                                                                                                       
+                                                                                                                                                                                                                                                                                          
+   O sea que 1 + max(hIzq, hDer) con hijos recomputados es contar desde cero hasta los leaves — matemáticamente idéntico. La diferencia práctica: hacerlo con una sola pasada recursiva te da la altura real de todos los nodos en O(n), mientras que contar caminos por separado para    
+   cada nodo repite trabajo.                                                                                                                                                                                                                                                              
+                                                                                                                                                                                                                                                                                          
+   Y en cada nodo, la comparación v.altura (guardada) ≠ hReal (recomputada) es donde el bug queda expuesto.     
