@@ -1,0 +1,153 @@
+32. El camino que reporta Dijkstra. Se ejecuta Dijkstra desde s = 1 en el grafo no dirigido con vertices 1, ..., 6 y aristas (con su peso)
+ {1, 2}:4, {1, 3}:2, {2, 3}:1, {2, 4}:5, {3, 4}:8, {3, 5}:10, {4, 5}:2, {4, 6}:6, {5, 6}:3,  {3,6}:11.                                                                 
+                                                                                                                                                               
+   • Calcula dist[v] para todo v y el arreglo padre. Que camino de 1 a 6 reconstruyes con padre?                                                               
+                                                                                                                                                               
+   • Hay dos caminos minimos de 1 a 6: cual reporta el algoritmo y por que (en que momento se escribe padre[6] y por que no cambia despues)?                   
+                                                                                                                                                               
+   • Cuantas aristas del grafo no pertenecen a ningun camino minimo desde 1 (hacia ningun vertice)? Escribelas y explica como se reconocen con dist.           
+                                                                                                                                                               
+   • El arreglo padre forma un arbol con n - 1 aristas. Por que ese arbol no es unico en este grafo, y de que dependeria el arbol que obtiene el algoritmo?  
+
+
+a) sobre sub enunciado 1. se refiere a que calcule la distancia de desde el origen hasta todo vertice alcanzable desde el origen.
+ Y ademas de el cmino desde 1   ( el origen )  hasta 6.
+ 
+
+dejame ver , la distancia de cada vertice es : 1 ( 0 ) , 2(3) , 3(2) , 4(8) , 5(10) , 6(13) 
+
+para la segunda parte del primer subenunciado . creo que el camino de djstra es 1 a 3 a 6. peso 13. aunque hay otro camino no selecionado por djstra con el 
+   mismo peso 
+
+
+● El primer subenunciado está casi completo: las distancias y el camino 1 -> 3 -> 6 son correctos, pero falta responder explícitamente el arreglo padre.      
+                                                                                                                                                               
+   Debe quedar:                                                                                                                                                
+                                                                                                                                                               
+   ```text                                                                                                                                                     
+     padre[1] = nulo                                                                                                                                           
+     padre[2] = 3                                                                                                                                              
+     padre[3] = 1                                                                                                                                              
+     padre[4] = 2                                                                                                                                              
+     padre[5] = 4                                                                                                                                              
+     padre[6] = 3     
+
+
+b)
+
+
+ ❯ {1, 2}:4 , {3, 4}:8, {3, 5}:10, {4, 6}:6 . estas son las aristas que no son miembros de ningun recorrido minimo 
+
+                                              
+Hay 4 aristas que no pertenecen a un recorrido minimo. 
+
+se reconocen con distancia, por que si el peso de un vertice despues de djstra + el peso de arista conectado a dicho vertice 
+es igual al peso del otro vertice conectado por la arista. entonces existe un camino minimo para llegar a uno de los dos vertices con esa arista
+
+ 
+c) ese arbol da para cualquier vertice alcanzable desde origen. el vertice anterior en el camino minimo desde origen hasta dicho vertice
+
+Este arbol no es unico. por que djstra solo te da un posible conjunto de caminos minimos . los caminos minimos con el minimo posible numero de 
+vertices 
+
+Como se decide en verdad que arbol de caminos minimos se devuelve
+
+La clave es esta:
+
+padre[v] guarda el vertice que produjo la ultima mejora estricta de dist[v].
+
+El arbol de caminos minimos devuelto es el formado por esos padres.
+
+Regla que selecciona los padres
+
+Al procesar una arista (u, v) de peso w, Dijkstra calcula:
+
+candidato = dist[u] + w
+
+Despues aplica:
+
+si candidato < dist[v]:
+    dist[v] = candidato
+    padre[v] = u
+
+Por tanto:
+
+- Si el candidato es mejor, reemplaza la distancia y el padre.
+- Si es peor, no cambia nada.
+- Si es igual, tampoco cambia nada porque la comparacion es estricta.
+
+Si dos caminos minimos llegan a v, el arbol conserva el predecesor que primero consiguio asignar la distancia minima final.
+
+Orden de procesamiento
+
+Dijkstra utiliza un min-heap. Normalmente procesa primero el vertice con menor distancia provisional.
+
+Cuando varios vertices tienen la misma distancia, el orden puede depender de:
+
+- La implementacion del heap.
+- El orden de insercion.
+- El orden de las listas de adyacencia.
+
+Ademas, cuando se encuentra una distancia mejor, el padre puede cambiar. Pero cuando otra alternativa solamente empata, el padre se conserva.
+
+Por eso Dijkstra garantiza las distancias minimas, pero no un arbol de padres unico.
+
+Aplicacion al ejercicio 32
+
+1. Se procesa 1:
+
+dist[2] = 4, padre[2] = 1
+dist[3] = 2, padre[3] = 1
+
+2. Se procesa 3, porque tiene distancia 2:
+
+dist[2] = 3, padre[2] = 3
+dist[4] = 10, padre[4] = 3
+dist[5] = 12, padre[5] = 3
+dist[6] = 13, padre[6] = 3
+
+En este momento se selecciona provisionalmente 1 -> 3 -> 6.
+
+3. Se procesa 2, con distancia 3:
+
+dist[4] = 8
+padre[4] = 2
+
+4. Se procesa 4, con distancia 8:
+
+dist[5] = 10
+padre[5] = 4
+
+Para 6, el candidato seria 8 + 6 = 14, que es peor que 13; no cambia nada.
+
+5. Se procesa 5, con distancia 10:
+
+dist[5] + 3 = 10 + 3 = 13
+
+Ese candidato corresponde al otro camino minimo: 1 -> 3 -> 2 -> 4 -> 5 -> 6.
+
+Pero dist[6] ya vale 13. Como 13 < 13 es falso, padre[6] permanece en 3.
+
+Arbol final
+
+padre[1] = nulo
+padre[2] = 3
+padre[3] = 1
+padre[4] = 2
+padre[5] = 4
+padre[6] = 3
+
+El arbol es:
+
+1
+|
+3
+/ \
+2   6
+|
+4
+|
+5
+
+En resumen: gana el predecesor que primero establece la distancia minima final; las mejoras estrictamente menores si lo reemplazan, pero los empates posteriores no.
+

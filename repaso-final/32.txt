@@ -1,0 +1,53 @@
+32. El camino que reporta Dijkstra. Se ejecuta Dijkstra desde s = 1 en el grafo no dirigido con vertices 1, ..., 6 y aristas (con su peso)
+ {1, 2}:4, {1, 3}:2, {2, 3}:1, {2, 4}:5, {3, 4}:8, {3, 5}:10, {4, 5}:2, {4, 6}:6, {5, 6}:3,  {3,6}:11.                                                                 
+                                                                                                                                                               
+   • Calcula dist[v] para todo v y el arreglo padre. Que camino de 1 a 6 reconstruyes con padre?                                                               
+                                                                                                                                                               
+   • Hay dos caminos minimos de 1 a 6: cual reporta el algoritmo y por que (en que momento se escribe padre[6] y por que no cambia despues)?                   
+                                                                                                                                                               
+   • Cuantas aristas del grafo no pertenecen a ningun camino minimo desde 1 (hacia ningun vertice)? Escribelas y explica como se reconocen con dist.           
+                                                                                                                                                               
+   • El arreglo padre forma un arbol con n - 1 aristas. Por que ese arbol no es unico en este grafo, y de que dependeria el arbol que obtiene el algoritmo?  
+
+
+a) sobre sub enunciado 1. se refiere a que calcule la distancia de desde el origen hasta todo vertice alcanzable desde el origen.
+ Y ademas de el cmino desde 1   ( el origen )  hasta 6.
+ 
+
+dejame ver , la distancia de cada vertice es : 1 ( 0 ) , 2(3) , 3(2) , 4(8) , 5(10) , 6(13) 
+
+para la segunda parte del primer subenunciado . creo que el camino de djstra es 1 a 3 a 6. peso 13. aunque hay otro camino no selecionado por djstra con el 
+   mismo peso 
+
+
+● El primer subenunciado está casi completo: las distancias y el camino 1 -> 3 -> 6 son correctos, pero falta responder explícitamente el arreglo padre.      
+                                                                                                                                                               
+   Debe quedar:                                                                                                                                                
+                                                                                                                                                               
+   ```text                                                                                                                                                     
+     padre[1] = nulo                                                                                                                                           
+     padre[2] = 3                                                                                                                                              
+     padre[3] = 1                                                                                                                                              
+     padre[4] = 2                                                                                                                                              
+     padre[5] = 4                                                                                                                                              
+     padre[6] = 3     
+
+
+b)
+
+
+ ❯ {1, 2}:4 , {3, 4}:8, {3, 5}:10, {4, 6}:6 . estas son las aristas que no son miembros de ningun recorrido minimo 
+
+                                              
+Hay 4 aristas que no pertenecen a un recorrido minimo. 
+
+se reconocen con distancia, por que si el peso de un vertice despues de djstra + el peso de arista conectado a dicho vertice 
+es igual al peso del otro vertice conectado por la arista. entonces existe un camino minimo para llegar a uno de los dos vertices con esa arista
+
+ 
+c) ese arbol da para cualquier vertice alcanzable desde origen. el vertice anterior en el camino minimo desde origen hasta dicho vertice
+
+Este arbol no es unico. por que djstra solo te da un posible conjunto de caminos minimos . los caminos minimos con el minimo posible numero de 
+vertices 
+
+correcion : 

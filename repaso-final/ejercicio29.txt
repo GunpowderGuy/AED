@@ -1,0 +1,6 @@
+
+
+
+supongamos por contradiccion que el orden no es unico
+
+"va a venir backtracking y recursion"

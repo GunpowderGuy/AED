@@ -1,0 +1,29 @@
+como resolverlo
+
+podriamos representar todos los vertices alcanzables entre si en un conjunto
+
+si se quiere saber si dos vertices son alcanzables entre si, revisamos el conjunto de cada uno. si son iguales, son alcazables
+
+
+DSU y small to large dan optimizaciones a este paradigma
+
+
+6 y 30: en dsu cada uno comienza como su propio padre
+
+
+6 y 39 : se une 2 a 3. para tener una altura no muy alta 
+
+6 y 48 : la estructura
+
+
+6 y 56 (antes ): si retorna nula , no se puede
+
+por la estrategia small to large, esta es la complejidad
+
+query, find y unir son todas
+
+O(log(m))
+
+7 y9 : no hemos usado path compresion. esta altura logaritmica la acabaomo de ver
+
+7 y 20 : backtracking viene en las dos secciones (tambien dijo algo mas que no entendi ) 

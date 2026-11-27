@@ -1,0 +1,13 @@
+33. Verificar un resultado sin ejecutar Dijkstra. En el grafo del problema anterior alguien afirma que las distancias desde 1 a los vertices 1, ..., 6 son:
+
+(I) (0, 3, 2, 8, 10, 13)
+(II) (0, 3, 2, 8, 12, 13)
+(III) (0, 3, 2, 8, 10, 12)
+
+Una lista dist es certificada si (i) dist[1] = 0; (ii) para toda arista {u, v} de peso w se cumple dist[v] <= dist[u] + w y dist[u] <= dist[v] + w; y (iii) todo vertice v != 1 tiene alguna arista {u, v} de peso w con dist[v] = dist[u] + w (una arista "ajustada").
+
+- Para cada lista, indica que condicion falla, si alguna, senalando la arista o el vertice que la viola. Cuales son las distancias correctas?
+
+- Explica con tus palabras por que si (i), (ii) y (iii) se cumplen y los pesos son positivos entonces dist son las distancias verdaderas: que te dice (ii) y que te dice (iii)? (Una cota por un lado y por el otro.)
+
+- Por que no basta con comprobar solo (i) y (ii)? Da un arreglo que las cumpla en este grafo y no sea la respuesta.

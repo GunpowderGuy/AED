@@ -1,0 +1,12 @@
+nota para documentacion : antes 4 y 40 comenzamos este ejercicio
+
+aristas : AR
+
+v1
+
+los vertices de s' representan la forma mas barata de llegar desde cualquier manera de S a cualquier elemento no en S ( usando una sola arista ) 
+
+
+5 y media : "cual es la complejidad "
+
+5 y 40 : prueba de mi version
