@@ -1,0 +1,17 @@
+hora 2 y 32 . entra cola el origen. sale y entran los vertices a los que esta conectado
+
+3y 04 : este nodo que cierra el ciclo , es conocido como lca . ancestro comun mas bajo
+
+
+RPTA : la longitud desde cada vertice en la misma capa, hasta su LCA es igual. hasta que el tamano del ciclo es par. Pero falta contar la arista que conecta directamente los dos vertices. Ahora el numero de aristas es impar
+
+lo mismo pasa si los vertices que completan el ciclo, tienen la misma paridad desde el LCA. ( esto simepre ocurre cuando estan en la misma capa )
+
+
+EXPLICACION 3 Y 27
+
+
+y por qué, si ninguna arista une vértices de la misma capa, el grafo es
+bipartito (¿cómo coloreas los vértices?).
+
+FALSO : si la paridad es la misma , aunque la capa no sea la misma. El grafo no sera bipartito
