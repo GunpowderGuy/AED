@@ -1,0 +1,66 @@
+
+a)
+
+b)
+
+
+RESPUESTA A )
+
+Cuando se usa union por tamaño y sin compresion de caminos, se opera de la siguiente forma
+
+se tienen dos conjuntos 
+
+
+       (alpha)                  y                      (Beta) 
+     /          \                               /         |         \
+   1             2                              3         4          5
+
+
+el conjunto mas pequeño de los dos es copiado como un elemento nuevo al conjunto mas grande 
+
+
+                                            (Beta)              
+                                     /         |         \            \
+                                     3         4          5         (alpha) 
+                                                             /         |           \
+                                                             1         2            3
+
+y si unieramos el conjunto resultante con el siguiente
+
+                  ( sigma )
+     /               |              \
+     9               8                7
+
+el nuevo resultado sera
+
+
+                                                    (Beta)              
+                       /                    /         |         \            \
+                    (sigma)                 3         4          5         (alpha) 
+       /               |              \                           /            |          \
+       9               8              7                           1            2           3   
+
+ 
+
+Entonces la altura de cualquier arbol es a lo mas lg n , ya que :
+
+Cuando dos arboles ( arboles representan conjuntos ) son unidos , el arbol de menor tamaño se vuelve hijo de la raiz del arbol de mayor tamaño. 
+Como se ve en la union graficada. Unir mas conjuntos a uno existente , aumenta la altura del conjunto grande de manera acotada.
+Esta union puede aumentar la altura , pero solo hasta cierto limite. Despues de esto unir mas conjuntos ya no aumenta la altura 
+( alpha a beta aumento la altura. Unir sigma ya no aumento la altura ) 
+
+Esto se debe a que cuando elementos nuevos son agregados a un conjunto ( puede ser conceptualizado como un arbol de tamaño 1 , por que tiene un elemento, es unido a otro arbol ) , el tamaño de este conjunto no incrementara ya que los elementos son añadidos a la raiz. 
+Cuando dos conjuntos existentes ( o sea con altura no 1 ) son unidos. El de tamaño menor debera tener altura igual o menor
+
+-el costo de encontrar y unir es lg(n)
+
+con compresion de caminos, la altura estara aun mas acotada. ya que cuando un conjunto a es agregado a otro mas grande b , el arbol de a
+es aplanado primero
+
+b ) 
+costo bfs = x
+
+
+
+
+                                     

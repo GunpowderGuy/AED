@@ -1,0 +1,58 @@
+combinaciones 
+
+IMPRIME todas las combinaciones posibles de n elementos enumerados desde el 1 hasta el n tomando k elementos
+
+
+n y k son datos globales
+
+
+
+si tenemos 1, 2, 3 ( n = 3 )
+entonces combinaciones son
+
+
+1,2,3
+
+nada
+
+1
+
+2
+
+3
+
+1,2
+
+2,3
+
+1,3
+
+
+pero esto no toma en cuenta k. si k = 3
+
+1,2,3
+
+Si k = 2
+
+1,2 
+
+2,3
+
+1,3 
+
+
+
+linea 6  : combinaciones( c , v ) 
+
+ahora el for comenzara antes , se agregaran mas elementos ( estos repetidos ) a c. pero la recursion igual terminara por que c se hara grande
+
+
+
+b ) Con n = 4 y k = 3: ¿cuántas combinaciones imprime tu versión?, ¿cuál es la primera, cuál es la última y cuántas llamadas se hacen en total?
+
+
+c) 
+
+en vez de ser combinaciones( c , v )  sera combinaciones( c , 1 ) 
+
+N.POW(K) + 1

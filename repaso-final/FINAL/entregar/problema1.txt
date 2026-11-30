@@ -1,0 +1,34 @@
+Se tiene la siguiente funcion recursiva definida para enteros n >_ 0 ( donde n mod 2 es el resto de dividir n entre 2 ) : 
+
+F(n):
+  si n = 0 entonces devolver 0
+  si n mod 2 = 0 entonces devolver F(n/2) 
+  devolver 1+F( (n-1) / 2 )
+
+a) ejecuta F(45) : escribe , en orden , los argumentos de todas las llamadas que se hacen y el valor que devuelven cada una
+
+
+b) ¿  Que calcula F(n) ? Usalo para dar F(1000) y , sin ejecutar , la cantidad de llamadas que hace F(1000) .
+
+
+
+
+RESPUESTA A :
+
+-aqui se muestran las llamadas. los argumentos se encuentran dentro de F(argumento_aquí) : 
+
+F(45) -> 1 + F(22) -> F(11) -> 1 + F(5) -> 1 + F(2) -> F(1) -> 1 + F(0) -> 0
+
+-aqui se muestran en el orden que se retornan las llamadas, los resultados de dichas llamadas :
+
+F(0) = 0 | F(1) = F(0) + 1 = 1 | F(2) = F(1) = 1 | F(5) = F(2) +1 = 1+1 = 2 | F(11) = F(5) +1 = 2 + 1 = 3
+
+F(22) = F(11) = 3 | F(45) = F(22) + 1 = 3 +1 = 4
+
+
+RESPUESTA B:
+
+F(n) cuenta la cantidad de bits 1 que tiene n en binario
+
+
+

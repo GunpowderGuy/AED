@@ -1,0 +1,104 @@
+Se tienen n numero enteros positivos a1,...., an y un entero k > 1. Se quiere decidir si se 
+pueden repartir los n numeros en k grupos (cada numero va exactamente en un grupo ) 
+de modo que que los k grupos tengan la misma suma . Por ejemplo , con ( 4 , 3 ,2 ,3 , 5, 2 ,1 ) 
+y k = 4 se puede : { 5} , { 4,1} , { 3,2}  y {3,2 }  suman 5 cada uno. El algoritmo ingenuo
+prueba, para cada numero , cada uno de los k grupos y al final comprueba si todas las
+sumas son iguales 
+
+a) Diseña un algoritmo de backtracking para el problema con la receta de backtracking ( elegir, explorar , deshacer ):
+indica el estado que mantienes , el caso base y la condicion de exito y escribe el pseudocodigo 
+¿ Cuantas hojas tiene el arbol del algoritmo ingenuo ?
+
+b) Propon al menos tres podas o mejoras que reduzcan el arbol sin perder ninguna solucion 
+( piensa en lo que se puede comprobar antes de empezar , en el orden en que procesas los numeros y en grupos que son equivalentes entre si ) .
+Explica con tus palabras por que cada una es segura y cual de ellas reduce el arbol cuando k es grande
+
+
+RESPUESTA A:
+
+CALCULAR
+
+S = a1 + ... + an
+T = S / k
+
+T es la suma que debe tener cada grupo. Para que esto tenga sentido, S debe ser divisible entre k.
+
+
+Estado a manteneerr
+
+i = el numero que esta por colocarse
+suma[j] = la suma actual del grupo j
+grupo[i] = el grupo al que pertenece el numero i
+
+Al inicio, todas las sumas valen 0
+
+
+Caso base:
+
+si i = n + 1, ya coloque todos los numeros
+
+La condicion de exito es:
+
+suma[1] = suma[2] = ... = suma[k] = T
+
+
+Pseudocodigo sin podas:
+
+Repartir(i)
+    si i = n + 1 entonces
+        si todos los grupos suman T entonces
+            devolver verdadero
+        en otro caso
+            devolver falso
+
+    para j <- 1 a k hacer
+        -- elegir
+        suma[j] <- suma[j] + a[i]
+        grupo[i] <- j
+
+        -- explorar
+        si Repartir(i + 1) entonces
+            devolver verdadero
+
+        -- deshacer
+        suma[j] <- suma[j] - a[i]
+        grupo[i] <-  vacio
+
+    devolver falso
+
+
+En el algoritmo ingenuo, cada uno de los n numeros tiene k opciones
+
+Entonces el arbol tiene k.pow(n) hojas
+
+
+RESPUESTA B:
+
+1. Comprobar antes de empezar
+
+Si S no es divisible entre k, no puede existir solucion
+
+Tambien puedo calcular T y revisar si algun numero es mayor que T. Si eso pasa, ese numero no cabe en ningun grupo
+
+Estas comprobaciones son seguras porque solamente descartan casos imposibles
+
+
+2. No pasarse de T
+
+Antes de colocar a[i] en el grupo j, reviso :
+
+suma[j] + a[i] <= T
+
+Si la suma se pasa, no exploro esa rama
+
+una suma que ya es mayor que T nunca puede volver a bajaar
+
+
+3. Ordenar los numeros de mayor a menor
+
+Coloco primero los numeros grandes
+
+Esto no quita soluciones porque solamente cambia el orden en que se eligen los numeros, no las agrupaciones que se pueden formar
+
+Ayuda a detectar antes las ramas que se pasan de T.
+

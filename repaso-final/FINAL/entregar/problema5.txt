@@ -1,0 +1,34 @@
+a)
+
+b)
+
+RESPUESTA A ) 
+
+vertices : las mismas vertices del problema  | aristas : mismas aristas con los mismos pesos del problema
+
+Comenzando con el grafo compuesto de los vertices y pesos mencionados. 
+Aumentamos el costo de todos los pesos por una constante ( const) 
+
+Luego generamos m grafos ( m es el numero de aristas en el grafo original ) , donde en cada grafo nuevo el
+peso de una de las aristas ha sido cambiado a valer m
+
+Corremos djstra en cada uno de los grafos, lo que nos dara m resultados. verificamos el costo desde s a t en cada resultado ( lo llamaremos cost ) 
+Tomamos el grafo cuyo costo de s a t fue el menor .
+El costo minimo sera el cost del grafo selecionado - ( const ) ( numero de aristas en recorrido ) 
+Y la arista donde fue usado el ticket. es la arista que fue modificada a valer const
+
+-La distancia que se obtiene es exacmtante el costo minimo con cupo por que . se calculo el costo de todos los recorridos minimos para cada posibilidad 
+de usar el ticket en cualquier parte posible del recorrido ( y tambien redunddamentemente otras parte no el recorrido, pero eso no afecta el resultado )
+
+nota que se calculo el cupon como poner costo a una constante no necesariamente cero. pero la comparacion entre costos relativos no cambia
+y el resultado final ajusta el costo de la constante
+
+
+RESPUESTA B) 
+
+El costo de la solucion en a es djstra ( costo de djstra en el grafo original )* m 
+
+
+si el viajero tuviera k cupones. el valor de k aristas serian cambiadas por const
+
+
